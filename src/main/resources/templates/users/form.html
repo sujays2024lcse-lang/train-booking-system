@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Form</title>
+
+    <style>
+        /* ---------- Global Styles ---------- */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* ---------- Form Container ---------- */
+        .form-container {
+            background-color: #fff;
+            padding: 35px 45px;
+            border-radius: 14px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            width: 380px;
+            transition: transform 0.2s;
+        }
+
+        .form-container:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ---------- Headings ---------- */
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        /* ---------- Label and Input ---------- */
+        label {
+            display: block;
+            margin-bottom: 18px;
+            color: #555;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+        }
+
+        /* ---------- Button ---------- */
+        button {
+            width: 100%;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 12px 0;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* ---------- Link (Optional) ---------- */
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #007bff;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 480px) {
+            .form-container {
+                width: 90%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1 th:if="${user.id == null}">Create User</h1>
+    <h1 th:if="${user.id != null}">Edit User</h1>
+
+    <!-- Create Form -->
+    <form th:if="${user.id == null}" th:action="@{/users}" th:object="${user}" method="post">
+        <label>Name:
+            <input type="text" th:field="*{name}" placeholder="Enter name" required />
+        </label>
+        <label>Email:
+            <input type="email" th:field="*{email}" placeholder="Enter email" required />
+        </label>
+        <button type="submit">Save</button>
+    </form>
+
+    <!-- Edit Form -->
+    <form th:if="${user.id != null}" th:action="@{/users/update/{id}(id=${user.id})}" th:object="${user}" method="post">
+        <label>Name:
+            <input type="text" th:field="*{name}" placeholder="Enter name" required />
+        </label>
+        <label>Email:
+            <input type="email" th:field="*{email}" placeholder="Enter email" required />
+        </label>
+        <button type="submit">Update</button>
+    </form>
+
+    <a href="/users" class="back-link">← Back to User List</a>
+</div>
+
+</body>
+</html>
